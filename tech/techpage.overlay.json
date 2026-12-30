@@ -1,0 +1,129 @@
+{
+  "$schema": "https://tommy-bergstrand.se/techpage/schema/overlay.schema.json",
+  "schemaVersion": 1,
+  "layers": {
+    "client": {
+      "title": "Web client",
+      "text": "An Uno Platform app compiled to WebAssembly, MVVM in C#, served by nginx, which also proxies /api to the API with buffering off for the server-sent events.",
+      "tier": "presentation",
+      "items": [
+        "uno-platform",
+        "csharp",
+        "dotnet",
+        "nginx"
+      ]
+    },
+    "api": {
+      "title": "API",
+      "text": "Spring Boot on Java 21 with virtual threads: factorial, Fibonacci, a prime sieve streamed as server-sent events and a mathematician of the day. Results are cached in Redis, which keeps the API stateless so it can scale out.",
+      "tier": "application",
+      "items": [
+        "java",
+        "spring-boot"
+      ]
+    },
+    "data": {
+      "title": "Data",
+      "text": "PostgreSQL behind Spring Data JPA, Redis as a cache with a 24-hour expiry.",
+      "tier": "data",
+      "items": [
+        "postgres",
+        "redis"
+      ]
+    },
+    "observability": {
+      "title": "Observability",
+      "text": "All three pillars in Grafana: metrics from Micrometer scraped by Prometheus, JSON logs shipped by Promtail to Loki, and traces from the OpenTelemetry Java agent in Tempo, with no tracing code in the application.",
+      "tier": "infrastructure",
+      "items": [
+        "prometheus",
+        "grafana",
+        "loki",
+        "tempo",
+        "opentelemetry"
+      ]
+    },
+    "hosting": {
+      "title": "Hosting and delivery",
+      "text": "Docker Compose locally; Kubernetes manifests with Kustomize for a cluster. GitHub Actions builds the images, pushes them to ECR and deploys to EKS, behind an AWS load balancer.",
+      "tier": "infrastructure",
+      "items": [
+        "docker",
+        "kubernetes",
+        "github-actions",
+        "aws"
+      ]
+    },
+    "load": {
+      "title": "Load tests",
+      "text": "k6 drives the autoscaling demo: up to 150 virtual users while a recorder logs the pod count, charted in a self-contained report.",
+      "tier": "aside",
+      "items": [
+        "k6"
+      ]
+    }
+  },
+  "hide": [
+    "html",
+    "css",
+    "javascript",
+    "python"
+  ],
+  "pin": [
+    {
+      "slug": "spring-boot",
+      "version": "3.5.1",
+      "why": "The API (new-bank/api-application/pom.xml); techpage doesn't read Maven projects yet."
+    },
+    {
+      "slug": "prometheus",
+      "version": "3.3.0",
+      "why": "Metrics (prom/prometheus in new-bank/docker-compose.yml); not in the catalog yet."
+    },
+    {
+      "slug": "grafana",
+      "version": "11.6.1",
+      "why": "Dashboards for metrics, logs and traces (new-bank/docker-compose.yml); not in the catalog yet."
+    },
+    {
+      "slug": "loki",
+      "version": "3.4.2",
+      "why": "Logs, shipped by Promtail (new-bank/docker-compose.yml); not in the catalog yet."
+    },
+    {
+      "slug": "tempo",
+      "version": "2.7.1",
+      "why": "Traces over OTLP (new-bank/docker-compose.yml); not in the catalog yet."
+    },
+    {
+      "slug": "opentelemetry",
+      "why": "The OpenTelemetry Java agent, baked into the API image (new-bank/api-application/Dockerfile)."
+    },
+    {
+      "slug": "aws",
+      "why": "EKS, ECR and the load balancer (.github/workflows/ci-cd.yml, new-bank/k8s/web-client-ingress.yaml)."
+    },
+    {
+      "slug": "k6",
+      "why": "The load test (new-bank/load-test.js, new-bank/k8s/k6-job.yaml); not in the catalog yet."
+    }
+  ],
+  "folders": {
+    "new-bank": "The containerised bank: the Spring Boot API, the Uno WebAssembly client, Kubernetes manifests, the observability configuration and the scaling demo.",
+    "old-bank": "The starting point: a Java REST API, a Node.js CLI calculator and a small web application."
+  },
+  "blocks": [
+    {
+      "id": "stack",
+      "type": "stack-layers"
+    },
+    {
+      "id": "components",
+      "type": "components"
+    },
+    {
+      "id": "folders",
+      "type": "folders"
+    }
+  ]
+}

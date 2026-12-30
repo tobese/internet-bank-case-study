@@ -1,0 +1,147 @@
+{
+  "name": "internet-bank",
+  "title": "Internet bank",
+  "pitch": "A small banking-style app taken from a plain Java API and a Node.js CLI to a containerised system on Kubernetes: a Spring Boot API, a C# WebAssembly client, PostgreSQL and Redis, all three pillars of observability, and an autoscaling run on AWS, recorded.",
+  "status": "complete",
+  "updated": "2026-12-21",
+  "repo": {
+    "url": "https://github.com/tobese/internet-bank-case-study",
+    "branch": "master",
+    "public": true
+  },
+  "demonstrates": [
+    {
+      "title": "Metrics, logs and traces, all in Grafana",
+      "text": "Micrometer metrics scraped by Prometheus, JSON logs shipped by Promtail to Loki, traces in Tempo. Tracing comes from the OpenTelemetry Java agent baked into the image, with no tracing code in the app; Tempo derives span metrics and a service graph, and Grafana jumps from a trace to its logs.",
+      "paths": [
+        "new-bank/api-application/Dockerfile",
+        "new-bank/grafana",
+        "new-bank/tempo",
+        "new-bank/loki",
+        "new-bank/prometheus"
+      ]
+    },
+    {
+      "title": "Streaming on virtual threads",
+      "text": "The prime sieve streams its results as server-sent events on Java 21 virtual threads, and nginx passes the stream through unbuffered. A repeated request streams straight from Redis.",
+      "paths": [
+        "new-bank/api-application/src/main/java/com/example/mathserver/controller/MathController.java",
+        "new-bank/api-application/src/main/java/com/example/mathserver/service/PrimeCacheService.java",
+        "new-bank/multi-client/nginx.conf"
+      ]
+    },
+    {
+      "title": "Stateless, so it can scale",
+      "text": "Results are cached in Redis rather than in the process, so any API pod can answer any request. A HorizontalPodAutoscaler scales the API on CPU, and PodDisruptionBudgets keep one pod up during rollouts and node drains.",
+      "paths": [
+        "new-bank/k8s/api-hpa.yaml",
+        "new-bank/k8s/api-pdb.yaml",
+        "new-bank/k8s/redis-deployment.yaml"
+      ]
+    },
+    {
+      "title": "Autoscaling, recorded",
+      "text": "One script lowers the scaling threshold for visibility, drives the API with k6 up to 150 virtual users, logs the pod count through scale-out and the five-minute scale-in cooldown, and charts it all in a self-contained report.",
+      "paths": [
+        "new-bank/run-scaling-demo.sh",
+        "new-bank/load-test.js",
+        "new-bank/scaling-report-20260406-082156.html"
+      ]
+    },
+    {
+      "title": "Production-shaped Kubernetes",
+      "text": "Kustomize manifests with a dedicated namespace, a network policy that restricts traffic between pods, PostgreSQL as a StatefulSet, and an AWS load balancer ingress that redirects to HTTPS.",
+      "paths": [
+        "new-bank/k8s/kustomization.yaml",
+        "new-bank/k8s/network-policy.yaml",
+        "new-bank/k8s/web-client-ingress.yaml"
+      ]
+    },
+    {
+      "title": "Delivery without stored cloud keys",
+      "text": "GitHub Actions assumes an AWS role through OpenID Connect, so no access keys are stored in the repository. It builds the images, pushes them to ECR and rolls them out to EKS.",
+      "paths": [
+        ".github/workflows/ci-cd.yml"
+      ]
+    },
+    {
+      "title": "C# in the browser",
+      "text": "The client is an Uno Platform app compiled to WebAssembly, MVVM in C#. It finds the API from the page's own address, so it works behind any reverse proxy without a rebuild.",
+      "paths": [
+        "new-bank/multi-client"
+      ]
+    }
+  ],
+  "run": {
+    "text": "The whole stack, ten containers, with only Docker installed. The app is on http://localhost and Grafana on http://localhost:3000 (admin / admin).",
+    "command": "cd new-bank && docker compose up -d"
+  },
+  "deploy": {
+    "text": "The same images run under Docker Compose and on Kubernetes. On AWS, the cluster comes from EKS and the images from ECR; the database, cache and observability stack run in the cluster.",
+    "columns": [
+      {
+        "id": "runtime",
+        "label": "Runs on"
+      },
+      {
+        "id": "database",
+        "label": "Database"
+      },
+      {
+        "id": "cache",
+        "label": "Cache"
+      },
+      {
+        "id": "observability",
+        "label": "Observability"
+      },
+      {
+        "id": "images",
+        "label": "Images"
+      },
+      {
+        "id": "ingress",
+        "label": "Traffic in"
+      }
+    ],
+    "targets": [
+      {
+        "id": "local",
+        "name": "Local",
+        "status": "tested",
+        "text": "Docker Compose runs all ten containers. The same Kubernetes manifests deploy to minikube or kind with the deploy script.",
+        "services": {
+          "runtime": "Docker Compose, or minikube / kind",
+          "database": "PostgreSQL 17 container",
+          "cache": "Redis 7 container",
+          "observability": "Prometheus, Loki, Tempo, Grafana in containers",
+          "images": "built locally",
+          "ingress": "nginx in the client container"
+        },
+        "files": [
+          "new-bank/docker-compose.yml",
+          "new-bank/deploy.sh"
+        ]
+      },
+      {
+        "id": "aws",
+        "name": "AWS",
+        "status": "tested",
+        "text": "Deployed to EKS in eu-central-1 by GitHub Actions, where the autoscaling run was recorded. The cluster isn't kept running. Moving PostgreSQL to RDS and Redis to ElastiCache is the planned next step.",
+        "services": {
+          "runtime": "EKS",
+          "database": "PostgreSQL StatefulSet in the cluster",
+          "cache": "Redis in the cluster",
+          "observability": "in the cluster",
+          "images": "ECR",
+          "ingress": "AWS Application Load Balancer, HTTPS"
+        },
+        "files": [
+          ".github/workflows/ci-cd.yml",
+          "new-bank/k8s",
+          "new-bank/demo-aws.sh"
+        ]
+      }
+    ]
+  }
+}

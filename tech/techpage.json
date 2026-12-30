@@ -1,0 +1,1169 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "internet-bank-case-study",
+    "overlay": "tech/techpage.overlay.json",
+    "catalog": {
+      "location": "~/Dev/dev-global/data/tech.manifest.json",
+      "catalogVersion": "4c68be9c653f"
+    }
+  },
+  "sources": [
+    {
+      "collector": "docker",
+      "version": 1,
+      "files": [
+        "new-bank/api-application/Dockerfile",
+        "new-bank/docker-compose.yml",
+        "new-bank/multi-client/Dockerfile"
+      ],
+      "status": "ok"
+    },
+    {
+      "collector": "dotnet",
+      "version": 1,
+      "files": [
+        "new-bank/multi-client/InternetBankCalculator/InternetBankCalculator/InternetBankCalculator.csproj"
+      ],
+      "status": "ok"
+    },
+    {
+      "collector": "drizzle",
+      "version": 1,
+      "files": [],
+      "status": "skipped",
+      "reason": "nothing to read"
+    },
+    {
+      "collector": "ef-core",
+      "version": 1,
+      "files": [],
+      "status": "skipped",
+      "reason": "nothing to read"
+    },
+    {
+      "collector": "go",
+      "version": 1,
+      "files": [],
+      "status": "skipped",
+      "reason": "nothing to read"
+    },
+    {
+      "collector": "iac",
+      "version": 1,
+      "files": [
+        ".github/workflows/ci-cd.yml",
+        "new-bank/k8s/api-configmap.yaml",
+        "new-bank/k8s/api-deployment.yaml",
+        "new-bank/k8s/api-hpa.yaml",
+        "new-bank/k8s/api-pdb.yaml",
+        "new-bank/k8s/api-service.yaml",
+        "new-bank/k8s/grafana-configmap.yaml",
+        "new-bank/k8s/grafana-deployment.yaml",
+        "new-bank/k8s/grafana-service.yaml",
+        "new-bank/k8s/k6-configmap.yaml",
+        "new-bank/k8s/k6-job.yaml",
+        "new-bank/k8s/kube-state-metrics.yaml",
+        "new-bank/k8s/kustomization.yaml",
+        "new-bank/k8s/loki-configmap.yaml",
+        "new-bank/k8s/loki-deployment.yaml",
+        "new-bank/k8s/loki-service.yaml",
+        "new-bank/k8s/namespace.yaml",
+        "new-bank/k8s/network-policy.yaml",
+        "new-bank/k8s/postgres-configmap.yaml",
+        "new-bank/k8s/postgres-exporter-deployment.yaml",
+        "new-bank/k8s/postgres-exporter-service.yaml",
+        "new-bank/k8s/postgres-secret.yaml",
+        "new-bank/k8s/postgres-service.yaml",
+        "new-bank/k8s/postgres-statefulset.yaml",
+        "new-bank/k8s/prometheus-configmap.yaml",
+        "new-bank/k8s/prometheus-deployment.yaml",
+        "new-bank/k8s/prometheus-service.yaml",
+        "new-bank/k8s/promtail-configmap.yaml",
+        "new-bank/k8s/promtail-daemonset.yaml",
+        "new-bank/k8s/promtail-rbac.yaml",
+        "new-bank/k8s/redis-deployment.yaml",
+        "new-bank/k8s/redis-service.yaml",
+        "new-bank/k8s/tempo-configmap.yaml",
+        "new-bank/k8s/tempo-deployment.yaml",
+        "new-bank/k8s/tempo-service.yaml",
+        "new-bank/k8s/web-client-deployment.yaml",
+        "new-bank/k8s/web-client-hpa.yaml",
+        "new-bank/k8s/web-client-ingress.yaml",
+        "new-bank/k8s/web-client-pdb.yaml",
+        "new-bank/k8s/web-client-service.yaml"
+      ],
+      "status": "ok"
+    },
+    {
+      "collector": "languages",
+      "version": 1,
+      "files": [],
+      "status": "ok"
+    },
+    {
+      "collector": "layout",
+      "version": 1,
+      "files": [
+        "new-bank/README.md"
+      ],
+      "status": "ok"
+    },
+    {
+      "collector": "node",
+      "version": 1,
+      "files": [
+        "old-bank/console-client/package.json",
+        "old-bank/web-application/package.json"
+      ],
+      "status": "ok"
+    },
+    {
+      "collector": "python",
+      "version": 1,
+      "files": [],
+      "status": "ok"
+    }
+  ],
+  "facts": {
+    "tech": [
+      {
+        "slug": "aws",
+        "name": "AWS",
+        "where": [
+          {
+            "path": "tech/techpage.overlay.json",
+            "via": "pin"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "csharp",
+        "name": "C#",
+        "where": [
+          {
+            "path": "new-bank",
+            "via": "extension"
+          },
+          {
+            "path": "new-bank/multi-client/InternetBankCalculator/InternetBankCalculator/InternetBankCalculator.csproj",
+            "via": "file"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "css",
+        "name": "CSS",
+        "where": [
+          {
+            "path": "new-bank",
+            "via": "extension"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "docker",
+        "name": "Docker",
+        "where": [
+          {
+            "path": "new-bank/api-application/Dockerfile",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/docker-compose.yml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/multi-client/Dockerfile",
+            "via": "file"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "dotnet",
+        "name": ".NET",
+        "versions": [
+          "10.0"
+        ],
+        "where": [
+          {
+            "path": "new-bank/multi-client/InternetBankCalculator/InternetBankCalculator/InternetBankCalculator.csproj",
+            "via": "target-framework"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "github-actions",
+        "name": "GitHub Actions",
+        "where": [
+          {
+            "path": ".github/workflows/ci-cd.yml",
+            "via": "file"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "grafana",
+        "name": "Grafana",
+        "versions": [
+          "11.6.1"
+        ],
+        "where": [
+          {
+            "path": "tech/techpage.overlay.json",
+            "via": "pin"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "html",
+        "name": "HTML",
+        "where": [
+          {
+            "path": "new-bank",
+            "via": "extension"
+          },
+          {
+            "path": "old-bank",
+            "via": "extension"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "java",
+        "name": "Java",
+        "where": [
+          {
+            "path": "new-bank",
+            "via": "extension"
+          },
+          {
+            "path": "old-bank",
+            "via": "extension"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "javascript",
+        "name": "JavaScript",
+        "where": [
+          {
+            "path": "new-bank",
+            "via": "extension"
+          },
+          {
+            "path": "old-bank",
+            "via": "extension"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "k6",
+        "name": "k6",
+        "where": [
+          {
+            "path": "tech/techpage.overlay.json",
+            "via": "pin"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "kubernetes",
+        "name": "Kubernetes",
+        "where": [
+          {
+            "path": "new-bank/k8s/api-configmap.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/api-deployment.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/api-hpa.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/api-pdb.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/api-service.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/grafana-configmap.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/grafana-deployment.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/grafana-service.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/k6-configmap.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/k6-job.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/kube-state-metrics.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/kustomization.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/loki-configmap.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/loki-deployment.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/loki-service.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/namespace.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/network-policy.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/postgres-configmap.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/postgres-exporter-deployment.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/postgres-exporter-service.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/postgres-secret.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/postgres-service.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/postgres-statefulset.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/prometheus-configmap.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/prometheus-deployment.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/prometheus-service.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/promtail-configmap.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/promtail-daemonset.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/promtail-rbac.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/redis-deployment.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/redis-service.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/tempo-configmap.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/tempo-deployment.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/tempo-service.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/web-client-deployment.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/web-client-hpa.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/web-client-ingress.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/web-client-pdb.yaml",
+            "via": "file"
+          },
+          {
+            "path": "new-bank/k8s/web-client-service.yaml",
+            "via": "file"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "loki",
+        "name": "Loki",
+        "versions": [
+          "3.4.2"
+        ],
+        "where": [
+          {
+            "path": "tech/techpage.overlay.json",
+            "via": "pin"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "nginx",
+        "name": "nginx",
+        "where": [
+          {
+            "path": "new-bank/multi-client/Dockerfile",
+            "via": "image"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "opentelemetry",
+        "name": "OpenTelemetry",
+        "where": [
+          {
+            "path": "tech/techpage.overlay.json",
+            "via": "pin"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "postgres",
+        "name": "PostgreSQL",
+        "versions": [
+          "17"
+        ],
+        "where": [
+          {
+            "path": "new-bank/docker-compose.yml",
+            "via": "image"
+          },
+          {
+            "path": "new-bank/k8s/postgres-statefulset.yaml",
+            "via": "image"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "prometheus",
+        "name": "Prometheus",
+        "versions": [
+          "3.3.0"
+        ],
+        "where": [
+          {
+            "path": "tech/techpage.overlay.json",
+            "via": "pin"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "python",
+        "name": "Python",
+        "where": [
+          {
+            "path": "new-bank",
+            "via": "extension"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "redis",
+        "name": "Redis",
+        "versions": [
+          "7"
+        ],
+        "where": [
+          {
+            "path": "new-bank/docker-compose.yml",
+            "via": "image"
+          },
+          {
+            "path": "new-bank/k8s/redis-deployment.yaml",
+            "via": "image"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "spring-boot",
+        "name": "Spring Boot",
+        "versions": [
+          "3.5.1"
+        ],
+        "where": [
+          {
+            "path": "tech/techpage.overlay.json",
+            "via": "pin"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "tempo",
+        "name": "Tempo",
+        "versions": [
+          "2.7.1"
+        ],
+        "where": [
+          {
+            "path": "tech/techpage.overlay.json",
+            "via": "pin"
+          }
+        ],
+        "status": "catalog"
+      },
+      {
+        "slug": "uno-platform",
+        "name": "Uno Platform",
+        "where": [
+          {
+            "path": "new-bank/multi-client/InternetBankCalculator/InternetBankCalculator/InternetBankCalculator.csproj",
+            "via": "sdk"
+          }
+        ],
+        "status": "catalog"
+      }
+    ],
+    "components": [
+      {
+        "id": "InternetBankCalculator",
+        "kind": "app",
+        "path": "new-bank/multi-client/InternetBankCalculator/InternetBankCalculator",
+        "runtime": "dotnet",
+        "dependsOn": []
+      },
+      {
+        "id": "api",
+        "kind": "api",
+        "path": "new-bank/api-application",
+        "ports": [
+          "8282:8282"
+        ],
+        "dependsOn": [
+          "postgres",
+          "redis"
+        ]
+      },
+      {
+        "id": "console-client",
+        "kind": "other",
+        "path": "old-bank/console-client",
+        "dependsOn": []
+      },
+      {
+        "id": "grafana",
+        "kind": "other",
+        "image": "grafana/grafana:11.6.1",
+        "ports": [
+          "3000:3000"
+        ],
+        "dependsOn": [
+          "loki",
+          "prometheus",
+          "tempo"
+        ]
+      },
+      {
+        "id": "loki",
+        "kind": "other",
+        "image": "grafana/loki:3.4.2",
+        "ports": [
+          "3100:3100"
+        ],
+        "dependsOn": []
+      },
+      {
+        "id": "postgres",
+        "kind": "db",
+        "runtime": "postgres",
+        "image": "postgres:17-alpine",
+        "ports": [
+          "5432:5432"
+        ],
+        "dependsOn": []
+      },
+      {
+        "id": "postgres-exporter",
+        "kind": "db",
+        "image": "prometheuscommunity/postgres-exporter:v0.16.0",
+        "dependsOn": [
+          "postgres"
+        ]
+      },
+      {
+        "id": "prometheus",
+        "kind": "other",
+        "image": "prom/prometheus:v3.3.0",
+        "ports": [
+          "9090:9090"
+        ],
+        "dependsOn": [
+          "api",
+          "postgres-exporter",
+          "redis-exporter"
+        ]
+      },
+      {
+        "id": "promtail",
+        "kind": "other",
+        "image": "grafana/promtail:3.4.2",
+        "dependsOn": [
+          "loki"
+        ]
+      },
+      {
+        "id": "redis",
+        "kind": "cache",
+        "runtime": "redis",
+        "image": "redis:7-alpine",
+        "ports": [
+          "6379:6379"
+        ],
+        "dependsOn": []
+      },
+      {
+        "id": "redis-exporter",
+        "kind": "cache",
+        "image": "oliver006/redis_exporter:v1.67.0",
+        "dependsOn": [
+          "redis"
+        ]
+      },
+      {
+        "id": "tempo",
+        "kind": "other",
+        "image": "grafana/tempo:2.7.1",
+        "ports": [
+          "3200:3200",
+          "4317:4317"
+        ],
+        "dependsOn": []
+      },
+      {
+        "id": "web-application",
+        "kind": "other",
+        "path": "old-bank/web-application",
+        "dependsOn": []
+      },
+      {
+        "id": "web-client",
+        "kind": "web",
+        "path": "new-bank/multi-client",
+        "runtime": "nginx",
+        "ports": [
+          "80:8080"
+        ],
+        "dependsOn": [
+          "api"
+        ]
+      }
+    ],
+    "folders": [
+      {
+        "path": "new-bank",
+        "summary": "A full-stack containerised application demonstrating real-world Docker and Kubernetes patterns: a Spring Boot API, an Uno Platform WebAssembly client, a PostgreSQL database, a Redis cache, and a complete observability stack covering all three pillars — metrics (Prometheus), logs (Loki), and traces (Tempo) — visualised in Grafana."
+      },
+      {
+        "path": "old-bank"
+      }
+    ],
+    "stores": [
+      {
+        "id": "postgres",
+        "engine": "postgres",
+        "usedBy": [
+          "api",
+          "postgres-exporter"
+        ]
+      },
+      {
+        "id": "redis",
+        "engine": "redis",
+        "usedBy": [
+          "api",
+          "redis-exporter"
+        ]
+      }
+    ],
+    "models": [],
+    "resources": [
+      {
+        "id": "new-bank/k8s/api-configmap.yaml#ConfigMap/api-config",
+        "provider": "kubernetes",
+        "type": "ConfigMap",
+        "name": "api-config",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/api-deployment.yaml#Deployment/api",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "api",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/api-hpa.yaml#HorizontalPodAutoscaler/api-hpa",
+        "provider": "kubernetes",
+        "type": "HorizontalPodAutoscaler",
+        "name": "api-hpa",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/api-pdb.yaml#PodDisruptionBudget/api-pdb",
+        "provider": "kubernetes",
+        "type": "PodDisruptionBudget",
+        "name": "api-pdb",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/api-service.yaml#Service/api",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "api",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/grafana-configmap.yaml#ConfigMap/grafana-datasources",
+        "provider": "kubernetes",
+        "type": "ConfigMap",
+        "name": "grafana-datasources",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/grafana-deployment.yaml#Deployment/grafana",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "grafana",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/grafana-service.yaml#Service/grafana",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "grafana",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/k6-configmap.yaml#ConfigMap/k6-load-test-script",
+        "provider": "kubernetes",
+        "type": "ConfigMap",
+        "name": "k6-load-test-script",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/k6-job.yaml#Job/k6-load-test",
+        "provider": "kubernetes",
+        "type": "Job",
+        "name": "k6-load-test",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/kube-state-metrics.yaml#ClusterRole/kube-state-metrics",
+        "provider": "kubernetes",
+        "type": "ClusterRole",
+        "name": "kube-state-metrics",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/kube-state-metrics.yaml#ClusterRoleBinding/kube-state-metrics",
+        "provider": "kubernetes",
+        "type": "ClusterRoleBinding",
+        "name": "kube-state-metrics",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/kube-state-metrics.yaml#Deployment/kube-state-metrics",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "kube-state-metrics",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/kube-state-metrics.yaml#Service/kube-state-metrics",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "kube-state-metrics",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/kube-state-metrics.yaml#ServiceAccount/kube-state-metrics",
+        "provider": "kubernetes",
+        "type": "ServiceAccount",
+        "name": "kube-state-metrics",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/loki-configmap.yaml#ConfigMap/loki-config",
+        "provider": "kubernetes",
+        "type": "ConfigMap",
+        "name": "loki-config",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/loki-deployment.yaml#Deployment/loki",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "loki",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/loki-service.yaml#Service/loki",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "loki",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/namespace.yaml#Namespace/internet-bank",
+        "provider": "kubernetes",
+        "type": "Namespace",
+        "name": "internet-bank",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/network-policy.yaml#NetworkPolicy/allow-web-to-api",
+        "provider": "kubernetes",
+        "type": "NetworkPolicy",
+        "name": "allow-web-to-api",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/network-policy.yaml#NetworkPolicy/restrict-postgres",
+        "provider": "kubernetes",
+        "type": "NetworkPolicy",
+        "name": "restrict-postgres",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/postgres-configmap.yaml#ConfigMap/postgres-config",
+        "provider": "kubernetes",
+        "type": "ConfigMap",
+        "name": "postgres-config",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/postgres-exporter-deployment.yaml#Deployment/postgres-exporter",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "postgres-exporter",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/postgres-exporter-service.yaml#Service/postgres-exporter",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "postgres-exporter",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/postgres-secret.yaml#Secret/postgres-secret",
+        "provider": "kubernetes",
+        "type": "Secret",
+        "name": "postgres-secret",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/postgres-service.yaml#Service/postgres",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "postgres",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/postgres-statefulset.yaml#StatefulSet/postgres",
+        "provider": "kubernetes",
+        "type": "StatefulSet",
+        "name": "postgres",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/prometheus-configmap.yaml#ConfigMap/prometheus-config",
+        "provider": "kubernetes",
+        "type": "ConfigMap",
+        "name": "prometheus-config",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/prometheus-deployment.yaml#Deployment/prometheus",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "prometheus",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/prometheus-service.yaml#Service/prometheus",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "prometheus",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/promtail-configmap.yaml#ConfigMap/promtail-config",
+        "provider": "kubernetes",
+        "type": "ConfigMap",
+        "name": "promtail-config",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/promtail-daemonset.yaml#DaemonSet/promtail",
+        "provider": "kubernetes",
+        "type": "DaemonSet",
+        "name": "promtail",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/promtail-rbac.yaml#ClusterRole/promtail",
+        "provider": "kubernetes",
+        "type": "ClusterRole",
+        "name": "promtail",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/promtail-rbac.yaml#ClusterRoleBinding/promtail",
+        "provider": "kubernetes",
+        "type": "ClusterRoleBinding",
+        "name": "promtail",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/promtail-rbac.yaml#ServiceAccount/promtail",
+        "provider": "kubernetes",
+        "type": "ServiceAccount",
+        "name": "promtail",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/redis-deployment.yaml#Deployment/redis",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "redis",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/redis-service.yaml#Service/redis",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "redis",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/tempo-configmap.yaml#ConfigMap/tempo-config",
+        "provider": "kubernetes",
+        "type": "ConfigMap",
+        "name": "tempo-config",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/tempo-deployment.yaml#Deployment/tempo",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "tempo",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/tempo-service.yaml#Service/tempo",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "tempo",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/web-client-deployment.yaml#Deployment/web-client",
+        "provider": "kubernetes",
+        "type": "Deployment",
+        "name": "web-client",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/web-client-hpa.yaml#HorizontalPodAutoscaler/web-client-hpa",
+        "provider": "kubernetes",
+        "type": "HorizontalPodAutoscaler",
+        "name": "web-client-hpa",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/web-client-ingress.yaml#Ingress/web-client-ingress",
+        "provider": "kubernetes",
+        "type": "Ingress",
+        "name": "web-client-ingress",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/web-client-pdb.yaml#PodDisruptionBudget/web-client-pdb",
+        "provider": "kubernetes",
+        "type": "PodDisruptionBudget",
+        "name": "web-client-pdb",
+        "declared": true
+      },
+      {
+        "id": "new-bank/k8s/web-client-service.yaml#Service/web-client",
+        "provider": "kubernetes",
+        "type": "Service",
+        "name": "web-client",
+        "declared": true
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "stack",
+      "type": "stack-layers",
+      "layers": [
+        {
+          "id": "client",
+          "title": "Web client",
+          "text": "An Uno Platform app compiled to WebAssembly, MVVM in C#, served by nginx, which also proxies /api to the API with buffering off for the server-sent events.",
+          "tier": "presentation",
+          "items": [
+            "uno-platform",
+            "csharp",
+            "dotnet",
+            "nginx"
+          ]
+        },
+        {
+          "id": "api",
+          "title": "API",
+          "text": "Spring Boot on Java 21 with virtual threads: factorial, Fibonacci, a prime sieve streamed as server-sent events and a mathematician of the day. Results are cached in Redis, which keeps the API stateless so it can scale out.",
+          "tier": "application",
+          "items": [
+            "java",
+            "spring-boot"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Data",
+          "text": "PostgreSQL behind Spring Data JPA, Redis as a cache with a 24-hour expiry.",
+          "tier": "data",
+          "items": [
+            "postgres",
+            "redis"
+          ]
+        },
+        {
+          "id": "observability",
+          "title": "Observability",
+          "text": "All three pillars in Grafana: metrics from Micrometer scraped by Prometheus, JSON logs shipped by Promtail to Loki, and traces from the OpenTelemetry Java agent in Tempo, with no tracing code in the application.",
+          "tier": "infrastructure",
+          "items": [
+            "prometheus",
+            "grafana",
+            "loki",
+            "tempo",
+            "opentelemetry"
+          ]
+        },
+        {
+          "id": "hosting",
+          "title": "Hosting and delivery",
+          "text": "Docker Compose locally; Kubernetes manifests with Kustomize for a cluster. GitHub Actions builds the images, pushes them to ECR and deploys to EKS, behind an AWS load balancer.",
+          "tier": "infrastructure",
+          "items": [
+            "docker",
+            "kubernetes",
+            "github-actions",
+            "aws"
+          ]
+        },
+        {
+          "id": "load",
+          "title": "Load tests",
+          "text": "k6 drives the autoscaling demo: up to 150 virtual users while a recorder logs the pod count, charted in a self-contained report.",
+          "tier": "aside",
+          "items": [
+            "k6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "type": "components",
+      "items": [
+        "InternetBankCalculator",
+        "api",
+        "console-client",
+        "grafana",
+        "loki",
+        "postgres",
+        "postgres-exporter",
+        "prometheus",
+        "promtail",
+        "redis",
+        "redis-exporter",
+        "tempo",
+        "web-application",
+        "web-client"
+      ]
+    },
+    {
+      "id": "folders",
+      "type": "folders",
+      "items": [
+        {
+          "path": "new-bank",
+          "text": "The containerised bank: the Spring Boot API, the Uno WebAssembly client, Kubernetes manifests, the observability configuration and the scaling demo."
+        },
+        {
+          "path": "old-bank",
+          "text": "The starting point: a Java REST API, a Node.js CLI calculator and a small web application."
+        }
+      ]
+    }
+  ]
+}
